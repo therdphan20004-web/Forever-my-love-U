@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Itim',cursive
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ff9a9e,#fad0c4,#fbc2eb);
+  overflow:hidden;
+}
+
+#intro{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff4e88,#ff85a2);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  z-index:10;
+}
+
+#intro h1{font-size:2.5rem}
+#intro p{margin-top:10px;font-size:1.2rem}
+
+#intro button{
+  margin-top:30px;
+  padding:15px 40px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4e88;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+#main{
+  display:none;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  color:white;
+}
+
+.card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(12px);
+  border-radius:30px;
+  padding:30px;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.photo{
+  width:240px;
+  height:240px;
+  margin:0 auto 20px;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#text{
+  font-size:1.15rem;
+  line-height:1.8;
+  min-height:160px;
+}
+
+.info{
+  margin:15px 0;
+  font-size:1rem;
+  opacity:.9
+}
+
+button.love{
+  margin-top:15px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4e88;
+  color:white;
+  font-size:1.1rem;
+  cursor:pointer;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(-120vh) scale(1.6);
+    opacity:0
+  }
+}
+
+.fire{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- เพลง -->
+<audio id="music" src="If I Aint Got You.mp3" loop preload="auto"></audio>
+
+<!-- Intro -->
+<div id="intro">
+  <h1>🎆 ความทรงจำปีใหม่ 💕</h1>
+  <p>สำหรับคนพิเศษที่สุด</p>
+  <button onclick="start()">เริ่มเซอร์ไพรส์ 💖</button>
+</div>
+
+<!-- Main -->
+<div id="main">
+  <div class="card">
+    <div class="photo">
+      <img src="Videoframe_20251231_105247_com.huawei.himovie.overseas.jpg">
+    </div>
+    <h2 id="name"></h2>
+    <div class="info" id="days"></div>
+    <p id="text"></p>
+    <button class="love" onclick="explode()">I LOVE YOU ❤️</button>
+    <br>
+    <button class="love" onclick="toggleMusic()">🎵 เปิด / ปิด เพลง</button>
+  </div>
+</div>
+
+<script>
+const loverName = "ชื่อแฟน";
+const startDate = "2025-05-05";
+
+const message = `
+สวัสดีครับเบบี๋ ยินดีที่ได้รู้จักกันนะครับ  ขอบคุณที่เราเจอกัน55 ดีใจมากๆที่ได้คุยกันในวันนั้น 
+จนมาถึงในเดือนนี้ เวลาผ่านมา เหมือนไม่นานแต่ก็จะหมดปีแล้ว
+ขอบคุณที่คอยดูแลคอยดุคอยว่านะ คับ รักเสมอแหละ แล้วจะรักแบบนี้ ไปทุกๆเดือนทุกๆปี สร้างรอยยิ้มไปด้วยกันน่ะคับ
+รักคนอื่นได้ก็ต้องรัก ตัวเองให้มากๆด้วยนะ ดูแลกันไป นานๆเลยนะครับ
+
+ปีใหม่นี้และทุกๆ ปี  
+ขอให้เราได้จับมือกันแบบนี้  
+ตลอดไป 🌕🩷🩵
+`;
+
+let i = 0;
+const music = document.getElementById("music");
+
+function start(){
+  intro.style.display = "none";
+  main.style.display = "flex";
+
+  name.innerText = "Happy New Year " + loverName + " 🎉";
+  calcDays();
+  fadeInMusic();
+  typeText();
+
+  setInterval(heart, 180);
+  setInterval(fire, 900);
+}
+
+function fadeInMusic(){
+  music.volume = 0;
+  music.play().catch(()=>{});
+  let v = 0;
+  const fade = setInterval(()=>{
+    v += 0.02;
+    if(v >= 0.5){
+      music.volume = 0.5;
+      clearInterval(fade);
+    } else {
+      music.volume = v;
+    }
+  },100);
+}
+
+function toggleMusic(){
+  music.paused ? music.play() : music.pause();
+}
+
+function typeText(){
+  if(i < message.length){
+    text.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, 45);
+  }
+}
+
+function calcDays(){
+  const start = new Date(startDate);
+  const now = new Date();
+  const diff = Math.floor((now - start) / (1000*60*60*24));
+  days.innerText = "เราคบกันมาแล้ว " + diff + " วัน 💕";
+}
+
+function heart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = ["❤️","💖","💕","💗","💘"][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (18 + Math.random()*24) + "px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+function fire(){
+  for(let i=0;i<8;i++){
+    const f = document.createElement("div");
+    f.className = "fire";
+    f.style.left = Math.random()*100 + "vw";
+    f.style.top = Math.random()*60 + "vh";
+    f.style.setProperty("--x",(Math.random()*200-100)+"px");
+    f.style.setProperty("--y",(Math.random()*200-100)+"px");
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+function explode(){
+  for(let i=0;i<40;i++) heart();
+}
+</script>
+
+</body>
+</html>
